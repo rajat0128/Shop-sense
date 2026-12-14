@@ -1,0 +1,1 @@
+psql:04_views.sql:105: NOTICE:  materialized view "mv_monthly_category_sales" does not exist, skipping

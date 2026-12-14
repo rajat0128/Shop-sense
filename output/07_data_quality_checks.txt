@@ -1,0 +1,17 @@
+                              check_name                              | violations | result 
+----------------------------------------------------------------------+------------+--------
+ orders.total_amount equals sum of line items                         |          0 | PASS
+ every order has at least one item                                    |          0 | PASS
+ every order has exactly one payment                                  |          0 | PASS
+ payment amount matches order total                                   |          0 | PASS
+ no order placed before customer signup                               |          0 | PASS
+ shipped/delivered/returned orders have a shipment                    |          0 | PASS
+ pending/cancelled orders have no shipment                            |          0 | PASS
+ delivered orders have a delivery date                                |          0 | PASS
+ shipment not before order                                            |          0 | PASS
+ reviews only from customers who received the product                 |          0 | PASS
+ completed prepaid payments for cancelled orders (should be refunded) |          0 | PASS
+ customer emails unique (case-insensitive)                            |          0 | PASS
+ products sold below cost price at list price                         |          0 | PASS
+(13 rows)
+

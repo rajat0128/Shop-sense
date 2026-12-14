@@ -1,0 +1,8 @@
+psql:08_trigger_tests.sql:108: NOTICE:  PASS  1. order 58663 placed; stock 5 -> 3; total = 87484.10
+psql:08_trigger_tests.sql:108: NOTICE:  PASS  2. oversell blocked: Insufficient stock for product_id 10 (requested 9)
+psql:08_trigger_tests.sql:108: NOTICE:  PASS  3. Invalid status change for order 58663: pending -> delivered
+psql:08_trigger_tests.sql:108: NOTICE:  PASS  4. cancel restored stock, refunded payment, audit logged
+psql:08_trigger_tests.sql:108: NOTICE:  PASS  5. price change captured in audit_log
+psql:08_trigger_tests.sql:108: NOTICE:  PASS  6. CHECK constraint rejected rating = 7
+psql:08_trigger_tests.sql:108: NOTICE:  PASS  7. Customer 999999 does not exist
+psql:08_trigger_tests.sql:108: NOTICE:  All trigger / procedure tests passed.

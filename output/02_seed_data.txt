@@ -1,0 +1,36 @@
+ setseed 
+---------
+ 
+(1 row)
+
+ setval 
+--------
+   5000
+(1 row)
+
+ setval 
+--------
+     21
+(1 row)
+
+ setval 
+--------
+    325
+(1 row)
+
+ setval 
+--------
+  58662
+(1 row)
+
+ table_name  | row_count 
+-------------+-----------
+ products    |       325
+ customers   |      5000
+ reviews     |     26118
+ shipments   |     55504
+ payments    |     58662
+ orders      |     58662
+ order_items |    122063
+(7 rows)
+

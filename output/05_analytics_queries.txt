@@ -1,0 +1,277 @@
+   month    | revenue_lakh | orders | avg_order_value | mom_growth_pct | yoy_growth_pct 
+------------+--------------+--------+-----------------+----------------+----------------
+ 2024-01-01 |        79.59 |    773 |           10296 |                |               
+ 2024-02-01 |        83.91 |    801 |           10475 |            5.4 |               
+ 2024-03-01 |        98.50 |    908 |           10848 |           17.4 |               
+ 2024-04-01 |        98.83 |    921 |           10730 |            0.3 |               
+ 2024-05-01 |       109.07 |   1021 |           10683 |           10.4 |               
+ 2024-06-01 |       112.62 |   1081 |           10418 |            3.2 |               
+ 2024-07-01 |       127.04 |   1196 |           10622 |           12.8 |               
+ 2024-08-01 |       133.07 |   1270 |           10478 |            4.7 |               
+ 2024-09-01 |       147.66 |   1265 |           11673 |           11.0 |               
+ 2024-10-01 |       212.41 |   2364 |            8985 |           43.9 |               
+ 2024-11-01 |       242.76 |   2461 |            9864 |           14.3 |               
+ 2024-12-01 |       198.79 |   1923 |           10338 |          -18.1 |               
+ 2025-01-01 |       209.85 |   1793 |           11704 |            5.6 |          163.7
+ 2025-02-01 |       186.03 |   1743 |           10673 |          -11.4 |          121.7
+ 2025-03-01 |       234.81 |   2037 |           11527 |           26.2 |          138.4
+ 2025-04-01 |       255.68 |   2223 |           11502 |            8.9 |          158.7
+ 2025-05-01 |       235.31 |   2306 |           10204 |           -8.0 |          115.7
+ 2025-06-01 |       280.89 |   2549 |           11020 |           19.4 |          149.4
+ 2025-07-01 |       301.73 |   2744 |           10996 |            7.4 |          137.5
+ 2025-08-01 |       359.17 |   3141 |           11435 |           19.0 |          169.9
+ 2025-09-01 |       333.96 |   3334 |           10017 |           -7.0 |          126.2
+ 2025-10-01 |       471.35 |   5016 |            9397 |           41.1 |          121.9
+ 2025-11-01 |       504.92 |   5417 |            9321 |            7.1 |          108.0
+ 2025-12-01 |       533.25 |   4933 |           10810 |            5.6 |          168.2
+(24 rows)
+
+   month    | revenue_lakh | ytd_revenue_lakh | moving_avg_3m_lakh 
+------------+--------------+------------------+--------------------
+ 2024-01-01 |        79.59 |            79.59 |              79.59
+ 2024-02-01 |        83.91 |           163.50 |              81.75
+ 2024-03-01 |        98.50 |           262.00 |              87.33
+ 2024-04-01 |        98.83 |           360.82 |              93.75
+ 2024-05-01 |       109.07 |           469.90 |             102.13
+ 2024-06-01 |       112.62 |           582.51 |             106.84
+ 2024-07-01 |       127.04 |           709.55 |             116.24
+ 2024-08-01 |       133.07 |           842.62 |             124.24
+ 2024-09-01 |       147.66 |           990.28 |             135.92
+ 2024-10-01 |       212.41 |          1202.69 |             164.38
+ 2024-11-01 |       242.76 |          1445.46 |             200.95
+ 2024-12-01 |       198.79 |          1644.25 |             217.99
+ 2025-01-01 |       209.85 |           209.85 |             217.13
+ 2025-02-01 |       186.03 |           395.87 |             198.22
+ 2025-03-01 |       234.81 |           630.68 |             210.23
+ 2025-04-01 |       255.68 |           886.37 |             225.51
+ 2025-05-01 |       235.31 |          1121.67 |             241.93
+ 2025-06-01 |       280.89 |          1402.57 |             257.29
+ 2025-07-01 |       301.73 |          1704.30 |             272.64
+ 2025-08-01 |       359.17 |          2063.47 |             313.93
+ 2025-09-01 |       333.96 |          2397.42 |             331.62
+ 2025-10-01 |       471.35 |          2868.77 |             388.16
+ 2025-11-01 |       504.92 |          3373.68 |             436.74
+ 2025-12-01 |       533.25 |          3906.93 |             503.17
+(24 rows)
+
+        category        | rnk |            product_name            | units | revenue_lakh | share_of_category_pct 
+------------------------+-----+------------------------------------+-------+--------------+-----------------------
+ Beauty & Personal Care |   1 | Voltix Conditioner J142            |  1719 |        37.92 |                  24.3
+ Beauty & Personal Care |   2 | Rangoli Hair Dryer M163            |   821 |        11.13 |                   7.1
+ Beauty & Personal Care |   3 | FitPro Shampoo O177                |   576 |        10.94 |                   7.0
+ Books                  |   1 | Voltix Self-Help Book U107         |  2231 |        17.96 |                  24.5
+ Books                  |   2 | Voltix Short Story Collection S198 |   983 |         5.84 |                   8.0
+ Books                  |   3 | Tatva Biography G191               |  1558 |         5.74 |                   7.8
+ Electronics            |   1 | FitPro Laptop B149                 |   356 |       330.09 |                   9.6
+ Electronics            |   2 | FitPro Ultrabook V107              |   550 |       243.08 |                   7.1
+ Electronics            |   3 | Tatva Smartphone O198              |   349 |       189.53 |                   5.5
+ Fashion                |   1 | Kavya Formal Shoes Y142            |  6288 |       165.51 |                  23.3
+ Fashion                |   2 | Rangoli Running Shoes H205         |   889 |        27.92 |                   3.9
+ Fashion                |   3 | UrbanNest Maxi Dress S345          |   527 |        21.54 |                   3.0
+ Home & Kitchen         |   1 | Kavya Study Table F205             |   951 |       121.42 |                  16.2
+ Home & Kitchen         |   2 | Trendz Study Table Y156            |   514 |        51.24 |                   6.8
+ Home & Kitchen         |   3 | UrbanNest Bookshelf A170           |   239 |        40.70 |                   5.4
+ Sports & Fitness       |   1 | Zenora Camping Tent Z170           |  1919 |       121.50 |                  27.8
+ Sports & Fitness       |   2 | PureGlow Trekking Backpack Q107    |   452 |        62.65 |                  14.3
+ Sports & Fitness       |   3 | Tatva Camping Tent V142            |   223 |        24.20 |                   5.5
+(18 rows)
+
+ total_products | products_for_80pct_revenue | pct_of_catalogue 
+----------------+----------------------------+------------------
+            325 |                         69 |             21.2
+(1 row)
+
+     segment     | customers | avg_recency_days | avg_orders | revenue_lakh | revenue_share_pct 
+-----------------+-----------+------------------+------------+--------------+-------------------
+ Champions       |      1204 |                9 |       26.0 |       3256.6 |              58.7
+ Loyal Customers |       929 |               27 |       13.8 |       1354.7 |              24.4
+ At Risk         |       496 |              101 |       10.6 |        531.3 |               9.6
+ Hibernating     |      1258 |              233 |        2.0 |        276.8 |               5.0
+ Needs Attention |       259 |               38 |        2.5 |         70.7 |               1.3
+ New / Promising |       237 |               11 |        2.7 |         61.1 |               1.1
+(6 rows)
+
+ cohort_month | cohort_size | m1_pct | m2_pct | m3_pct | m6_pct | m12_pct 
+--------------+-------------+--------+--------+--------+--------+---------
+ 2024-01-01   |         587 |   40.9 |   44.0 |   41.2 |   45.0 |    50.9
+ 2024-02-01   |         366 |   37.2 |   37.7 |   44.8 |   41.5 |    43.7
+ 2024-03-01   |         251 |   32.7 |   33.9 |   33.5 |   36.3 |    44.2
+ 2024-04-01   |         225 |   29.3 |   32.4 |   35.6 |   47.6 |    37.3
+ 2024-05-01   |         190 |   27.9 |   29.5 |   28.9 |   43.2 |    35.8
+ 2024-06-01   |         173 |   31.8 |   31.8 |   23.7 |   39.3 |    35.3
+ 2024-07-01   |         143 |   26.6 |   31.5 |   41.3 |   31.5 |    32.2
+ 2024-08-01   |         151 |   27.8 |   45.7 |   40.4 |   33.8 |    31.8
+ 2024-09-01   |         142 |   45.1 |   43.0 |   31.7 |   28.9 |    40.1
+ 2024-10-01   |         205 |   43.9 |   29.8 |   33.7 |   28.3 |    38.0
+ 2024-11-01   |         171 |   31.6 |   33.3 |   21.6 |   25.1 |    35.7
+ 2024-12-01   |         132 |   35.6 |   33.3 |   36.4 |   37.9 |    43.9
+(12 rows)
+
+ buying_customers | repeat_rate_pct | avg_days_between_orders | median_days_between_orders 
+------------------+-----------------+-------------------------+----------------------------
+             4383 |            85.1 |                    31.4 |                       14.3
+(1 row)
+
+      item_a       |      item_b       | together | support_pct | confidence_a_to_b_pct | lift 
+-------------------+-------------------+----------+-------------+-----------------------+------
+ Audio             | Mobiles           |     1923 |        3.61 |                  23.7 | 2.89
+ Fitness Equipment | Outdoor & Cycling |     1605 |        3.02 |                  29.8 | 2.80
+ Audio             | Laptops           |     1352 |        2.54 |                  16.6 | 2.77
+ Haircare          | Skincare          |     2520 |        4.74 |                  34.1 | 2.62
+ Fiction           | Non-Fiction       |     2229 |        4.19 |                  36.3 | 2.20
+ Footwear          | Men's Clothing    |     2945 |        5.53 |                  21.4 | 1.51
+ Footwear          | Women's Clothing  |     3286 |        6.17 |                  23.9 | 1.47
+ Audio             | Furniture         |      541 |        1.02 |                   6.7 | 0.89
+ Furniture         | Laptops           |      208 |        0.39 |                   5.2 | 0.87
+ Fiction           | Laptops           |      315 |        0.59 |                   5.1 | 0.86
+(10 rows)
+
+ customer_id |     customer     |   city    | orders | lifetime_value | usual_gap_days | days_silent 
+-------------+------------------+-----------+--------+----------------+----------------+-------------
+        2095 | Siddharth Saxena | Delhi     |     33 |         468553 |             20 |          60
+         995 | Priya Kulkarni   | Kolkata   |     36 |         390273 |             18 |          68
+        4443 | Priya Mehta      | Delhi     |     29 |         371460 |             23 |          78
+        4789 | Pooja Chopra     | Mysuru    |     27 |         356531 |             20 |          98
+         594 | Ira Gupta        | Pune      |     30 |         353419 |             21 |          75
+        3982 | Amit Menon       | Bengaluru |     26 |         335156 |             24 |          85
+        3233 | Meera Patel      | Kolkata   |     14 |         331671 |             46 |         110
+        1903 | Aarav Reddy      | Delhi     |     18 |         323469 |             33 |         127
+         666 | Kabir Pillai     | Chennai   |      9 |         321536 |             53 |         188
+        3444 | Aadhya Shah      | Mumbai    |     31 |         308493 |             22 |          64
+        3020 | Vivaan Malhotra  | Ahmedabad |     28 |         305759 |             21 |          63
+        4085 | Krishna Kulkarni | Mumbai    |     19 |         305752 |             30 |          78
+        1169 | Tanvi Sharma     | Mumbai    |     20 |         303987 |             28 |         132
+        4767 | Saanvi Reddy     | Delhi     |     14 |         303389 |             38 |         169
+        2305 | Reyansh Desai    | Dehradun  |     11 |         302302 |             53 |         129
+(15 rows)
+
+   carrier    | city_tier | deliveries | avg_days | median_days | p90_days | sla_breach_pct 
+--------------+-----------+------------+----------+-------------+----------+----------------
+ ALL CARRIERS | All tiers |      54779 |      6.0 |         5.8 |      8.6 |           27.9
+ Blue Dart    | All tiers |      13655 |      4.5 |         4.4 |      6.2 |            3.2
+ Blue Dart    | Tier 1    |      10043 |      4.1 |         4.1 |      5.7 |            0.6
+ Blue Dart    | Tier 2    |       2986 |      5.1 |         5.1 |      6.7 |            6.4
+ Blue Dart    | Tier 3    |        626 |      6.3 |         6.2 |      7.9 |           29.9
+ Delhivery    | All tiers |      21826 |      5.8 |         5.7 |      7.7 |           20.9
+ Delhivery    | Tier 1    |      16093 |      5.4 |         5.4 |      7.3 |           14.0
+ Delhivery    | Tier 2    |       4657 |      6.4 |         6.4 |      8.2 |           34.1
+ Delhivery    | Tier 3    |       1076 |      7.7 |         7.7 |      9.5 |           66.6
+ Ecom Express | All tiers |      13808 |      6.7 |         6.7 |      8.9 |           42.8
+ Ecom Express | Tier 1    |      10124 |      6.3 |         6.3 |      8.5 |           35.5
+ Ecom Express | Tier 2    |       2975 |      7.4 |         7.4 |      9.4 |           58.9
+ Ecom Express | Tier 3    |        709 |      8.4 |         8.5 |     10.7 |           80.1
+ India Post   | All tiers |       5490 |      9.0 |         9.0 |     11.9 |           79.7
+ India Post   | Tier 1    |       4016 |      8.7 |         8.7 |     11.4 |           76.1
+ India Post   | Tier 2    |       1211 |      9.6 |         9.7 |     12.5 |           87.8
+ India Post   | Tier 3    |        263 |     11.0 |        11.2 |     13.9 |           97.3
+(17 rows)
+
+   method    | orders | share_pct | tier1_share_pct | tier3_share_pct | cancellation_rate_pct 
+-------------+--------+-----------+-----------------+-----------------+-----------------------
+ UPI         |  26934 |      45.9 |            48.3 |            33.7 |                   3.1
+ COD         |   9537 |      16.3 |            12.0 |            38.7 |                  14.4
+ Credit Card |   8786 |      15.0 |            15.9 |            10.3 |                   2.9
+ Debit Card  |   6931 |      11.8 |            12.3 |             9.2 |                   3.5
+ Net Banking |   3455 |       5.9 |             6.1 |             4.4 |                   3.5
+ Wallet      |   3019 |       5.1 |             5.4 |             3.7 |                   3.0
+(6 rows)
+
+      season       | avg_daily_revenue_lakh | avg_daily_orders | avg_discount_pct 
+-------------------+------------------------+------------------+------------------
+ Festive (Oct-Nov) |                  11.73 |              125 |             16.7
+ Rest of year      |                   6.76 |               62 |              5.0
+(2 rows)
+
+        category        |    subcategory     | revenue_lakh | profit_lakh | margin_pct 
+------------------------+--------------------+--------------+-------------+------------
+ Beauty & Personal Care | Haircare           |        118.0 |        60.1 |       50.9
+ Beauty & Personal Care | Skincare           |         38.3 |        20.8 |       54.3
+ Beauty & Personal Care | -- subtotal --     |        156.3 |        80.9 |       51.8
+ Books                  | Non-Fiction        |         49.4 |        11.5 |       23.3
+ Books                  | Fiction            |         24.0 |         5.3 |       22.1
+ Books                  | -- subtotal --     |         73.4 |        16.8 |       22.9
+ Electronics            | Laptops            |       1857.5 |       315.6 |       17.0
+ Electronics            | Mobiles            |       1275.4 |       243.5 |       19.1
+ Electronics            | Audio              |        292.0 |       102.5 |       35.1
+ Electronics            | -- subtotal --     |       3424.9 |       661.6 |       19.3
+ Fashion                | Footwear           |        365.0 |       163.7 |       44.8
+ Fashion                | Women's Clothing   |        231.9 |       124.1 |       53.5
+ Fashion                | Men's Clothing     |        112.9 |        57.2 |       50.6
+ Fashion                | -- subtotal --     |        709.9 |       345.0 |       48.6
+ Home & Kitchen         | Furniture          |        447.1 |       148.9 |       33.3
+ Home & Kitchen         | Kitchen Appliances |        237.0 |        56.0 |       23.6
+ Home & Kitchen         | Home Decor         |         65.9 |        31.2 |       47.3
+ Home & Kitchen         | -- subtotal --     |        750.0 |       236.1 |       31.5
+ Sports & Fitness       | Outdoor & Cycling  |        317.7 |        94.7 |       29.8
+ Sports & Fitness       | Fitness Equipment  |        119.0 |        46.6 |       39.1
+ Sports & Fitness       | -- subtotal --     |        436.7 |       141.2 |       32.3
+ GRAND TOTAL            |                    |       5551.2 |      1481.6 |       26.7
+(22 rows)
+
+ delivery_time | reviews | avg_rating | pct_1_or_2_star | correlation_overall 
+---------------+---------+------------+-----------------+---------------------
+ 1) 0-3 days   |    1242 |       3.84 |             5.3 |              -0.357
+ 2) 3-6 days   |   12923 |       3.86 |             5.8 |              -0.357
+ 3) 6-9 days   |    9869 |       2.98 |            29.7 |              -0.357
+ 4) 9+ days    |    2084 |       2.97 |            30.2 |              -0.357
+(4 rows)
+
+     category_tree      |                 path                 | revenue_incl_children_lakh 
+------------------------+--------------------------------------+----------------------------
+ Electronics            | Electronics                          |                     3424.9
+     Laptops            | Electronics > Laptops                |                     1857.5
+     Mobiles            | Electronics > Mobiles                |                     1275.4
+     Audio              | Electronics > Audio                  |                      292.0
+ Fashion                | Fashion                              |                      709.9
+     Footwear           | Fashion > Footwear                   |                      365.0
+     Women's Clothing   | Fashion > Women's Clothing           |                      231.9
+     Men's Clothing     | Fashion > Men's Clothing             |                      112.9
+ Home & Kitchen         | Home & Kitchen                       |                      750.0
+     Furniture          | Home & Kitchen > Furniture           |                      447.1
+     Kitchen Appliances | Home & Kitchen > Kitchen Appliances  |                      237.0
+     Home Decor         | Home & Kitchen > Home Decor          |                       65.9
+ Beauty & Personal Care | Beauty & Personal Care               |                      156.3
+     Haircare           | Beauty & Personal Care > Haircare    |                      118.0
+     Skincare           | Beauty & Personal Care > Skincare    |                       38.3
+ Sports & Fitness       | Sports & Fitness                     |                      436.7
+     Outdoor & Cycling  | Sports & Fitness > Outdoor & Cycling |                      317.7
+     Fitness Equipment  | Sports & Fitness > Fitness Equipment |                      119.0
+ Books                  | Books                                |                       73.4
+     Non-Fiction        | Books > Non-Fiction                  |                       49.4
+     Fiction            | Books > Fiction                      |                       24.0
+(21 rows)
+
+         product_name          |    subcategory     | rev_2024_lakh | rev_2025_lakh | growth_pct 
+-------------------------------+--------------------+---------------+---------------+------------
+ Aarna Soundbar H107           | Audio              |          5.13 |         19.10 |        273
+ Voltix Bluetooth Speaker C254 | Audio              |          4.61 |         15.57 |        238
+ UrbanNest Yoga Mat I191       | Fitness Equipment  |          1.06 |          3.45 |        227
+ Aarna Shampoo F114            | Haircare           |          1.16 |          3.70 |        219
+ Voltix Air Fryer T114         | Kitchen Appliances |          4.28 |         13.59 |        217
+ Aarna Sandals X135            | Footwear           |          1.15 |          3.42 |        197
+ Tatva Electric Kettle Z156    | Kitchen Appliances |          1.08 |          3.18 |        196
+ UrbanNest Bookshelf A170      | Furniture          |         10.29 |         30.41 |        196
+ UrbanNest Chromebook F177     | Laptops            |         37.85 |        109.66 |        190
+ Aarna Wall Clock J128         | Home Decor         |          1.10 |          3.16 |        187
+(10 rows)
+
+     state      |  top_customer   |    city     | valid_orders | lifetime_value 
+----------------+-----------------+-------------+--------------+----------------
+ Assam          | Aditya Singh    | Guwahati    |           25 |      504027.95
+ Chandigarh     | Pari Kulkarni   | Chandigarh  |           51 |      746936.20
+ Delhi          | Aditya Kumar    | Delhi       |           41 |      790388.45
+ Gujarat        | Isha Patel      | Ahmedabad   |           34 |      657689.30
+ Jharkhand      | Pari Malhotra   | Ranchi      |           35 |      503051.35
+ Karnataka      | Karan Reddy     | Bengaluru   |           49 |     1062362.30
+ Kerala         | Sneha Saxena    | Kochi       |           53 |      872183.35
+ Madhya Pradesh | Ira Desai       | Indore      |           42 |      536835.25
+ Maharashtra    | Riya Reddy      | Mumbai      |           43 |      800019.85
+ Odisha         | Yash Kumar      | Bhubaneswar |           32 |      411668.25
+ Rajasthan      | Myra Verma      | Udaipur     |           29 |      633648.20
+ Tamil Nadu     | Priya Verma     | Chennai     |           42 |      657043.45
+ Telangana      | Priya Gupta     | Hyderabad   |           36 |      765007.95
+ Uttar Pradesh  | Shreya Rao      | Lucknow     |           37 |      655911.00
+ Uttarakhand    | Meera Chopra    | Dehradun    |           39 |      408504.70
+ West Bengal    | Saanvi Kulkarni | Kolkata     |           47 |      729697.55
+(16 rows)
+

@@ -1,0 +1,174 @@
+psql:06_performance_tuning.sql:10: NOTICE:  index "idx_orders_customer_date" does not exist, skipping
+psql:06_performance_tuning.sql:10: NOTICE:  index "idx_orders_open_partial" does not exist, skipping
+psql:06_performance_tuning.sql:10: NOTICE:  index "idx_customers_email_lower" does not exist, skipping
+psql:06_performance_tuning.sql:10: NOTICE:  index "idx_order_items_product_covering" does not exist, skipping
+psql:06_performance_tuning.sql:12: NOTICE:  relation "idx_orders_customer" already exists, skipping
+psql:06_performance_tuning.sql:13: NOTICE:  relation "idx_order_items_product" already exists, skipping
+                                              QUERY PLAN                                               
+-------------------------------------------------------------------------------------------------------
+ Limit (actual time=0.112..0.114 rows=10 loops=1)
+   Buffers: shared hit=50
+   ->  Sort (actual time=0.111..0.112 rows=10 loops=1)
+         Sort Key: order_date DESC
+         Sort Method: top-N heapsort  Memory: 26kB
+         Buffers: shared hit=50
+         ->  Bitmap Heap Scan on orders (actual time=0.023..0.094 rows=59 loops=1)
+               Recheck Cond: (customer_id = 633)
+               Heap Blocks: exact=48
+               Buffers: shared hit=50
+               ->  Bitmap Index Scan on idx_orders_customer (actual time=0.012..0.012 rows=59 loops=1)
+                     Index Cond: (customer_id = 633)
+                     Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=42
+ Planning Time: 0.213 ms
+ Execution Time: 0.140 ms
+(17 rows)
+
+                                              QUERY PLAN                                              
+------------------------------------------------------------------------------------------------------
+ Limit (actual time=0.058..0.071 rows=10 loops=1)
+   Buffers: shared hit=7 read=3
+   ->  Index Scan using idx_orders_customer_date on orders (actual time=0.057..0.068 rows=10 loops=1)
+         Index Cond: (customer_id = 633)
+         Buffers: shared hit=7 read=3
+ Planning:
+   Buffers: shared hit=19 read=1
+ Planning Time: 0.393 ms
+ Execution Time: 0.095 ms
+(9 rows)
+
+                                                               QUERY PLAN                                                               
+----------------------------------------------------------------------------------------------------------------------------------------
+ Seq Scan on orders (actual time=4.194..4.383 rows=456 loops=1)
+   Filter: ((status = ANY ('{pending,shipped}'::order_status[])) AND (order_date < '2025-12-29 00:00:00'::timestamp without time zone))
+   Rows Removed by Filter: 58206
+   Buffers: shared hit=933
+ Planning:
+   Buffers: shared hit=15
+ Planning Time: 0.169 ms
+ Execution Time: 4.413 ms
+(8 rows)
+
+                                           QUERY PLAN                                           
+------------------------------------------------------------------------------------------------
+ Index Scan using idx_orders_open_partial on orders (actual time=0.020..0.097 rows=456 loops=1)
+   Index Cond: (order_date < '2025-12-29 00:00:00'::timestamp without time zone)
+   Buffers: shared hit=13 read=3
+ Planning:
+   Buffers: shared hit=19 read=1
+ Planning Time: 0.219 ms
+ Execution Time: 0.136 ms
+(7 rows)
+
+ partial_index_size | full_index_size 
+--------------------+-----------------
+ 40 kB              | 2584 kB
+(1 row)
+
+                               QUERY PLAN                               
+------------------------------------------------------------------------
+ Seq Scan on customers (actual time=0.222..1.698 rows=1 loops=1)
+   Filter: (lower((email)::text) = 'kabir.pillai666@outlook.com'::text)
+   Rows Removed by Filter: 4999
+   Buffers: shared hit=76
+ Planning:
+   Buffers: shared hit=18
+ Planning Time: 0.156 ms
+ Execution Time: 1.707 ms
+(8 rows)
+
+                                           QUERY PLAN                                           
+------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on customers (actual time=0.017..0.017 rows=1 loops=1)
+   Recheck Cond: (lower((email)::text) = 'kabir.pillai666@outlook.com'::text)
+   Heap Blocks: exact=1
+   Buffers: shared hit=1 read=2
+   ->  Bitmap Index Scan on idx_customers_email_lower (actual time=0.012..0.012 rows=1 loops=1)
+         Index Cond: (lower((email)::text) = 'kabir.pillai666@outlook.com'::text)
+         Buffers: shared read=2
+ Planning:
+   Buffers: shared hit=18 read=1
+ Planning Time: 0.163 ms
+ Execution Time: 0.031 ms
+(11 rows)
+
+                                              QUERY PLAN                                              
+------------------------------------------------------------------------------------------------------
+ Aggregate (actual time=0.697..0.698 rows=1 loops=1)
+   Buffers: shared hit=374
+   ->  Bitmap Heap Scan on order_items (actual time=0.125..0.606 rows=713 loops=1)
+         Recheck Cond: (product_id = 42)
+         Heap Blocks: exact=372
+         Buffers: shared hit=374
+         ->  Bitmap Index Scan on idx_order_items_product (actual time=0.035..0.035 rows=713 loops=1)
+               Index Cond: (product_id = 42)
+               Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=28
+ Planning Time: 0.108 ms
+ Execution Time: 0.717 ms
+(13 rows)
+
+                                                       QUERY PLAN                                                        
+-------------------------------------------------------------------------------------------------------------------------
+ Aggregate (actual time=0.164..0.165 rows=1 loops=1)
+   Buffers: shared hit=1 read=5
+   ->  Index Only Scan using idx_order_items_product_covering on order_items (actual time=0.036..0.095 rows=713 loops=1)
+         Index Cond: (product_id = 42)
+         Heap Fetches: 0
+         Buffers: shared hit=1 read=5
+ Planning:
+   Buffers: shared hit=17
+ Planning Time: 0.142 ms
+ Execution Time: 0.188 ms
+(10 rows)
+
+                                                                         QUERY PLAN                                                                          
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate (actual time=113.972..129.054 rows=72 loops=1)
+   Group Key: (date_trunc('month'::text, o.order_date)), (COALESCE(parent.name, sub.name))
+   ->  Sort (actual time=113.787..119.576 rows=77608 loops=1)
+         Sort Key: (date_trunc('month'::text, o.order_date)), (COALESCE(parent.name, sub.name))
+         Sort Method: external merge  Disk: 2816kB
+         ->  Hash Left Join (actual time=16.136..93.529 rows=77608 loops=1)
+               Hash Cond: (sub.parent_category_id = parent.category_id)
+               ->  Hash Join (actual time=16.092..78.242 rows=77608 loops=1)
+                     Hash Cond: (p.category_id = sub.category_id)
+                     ->  Hash Join (actual time=16.074..68.305 rows=77608 loops=1)
+                           Hash Cond: (oi.product_id = p.product_id)
+                           ->  Hash Join (actual time=16.008..58.184 rows=77608 loops=1)
+                                 Hash Cond: (o.customer_id = c.customer_id)
+                                 ->  Hash Join (actual time=15.243..44.881 rows=77608 loops=1)
+                                       Hash Cond: (oi.order_id = o.order_id)
+                                       ->  Seq Scan on order_items oi (actual time=0.004..8.044 rows=122063 loops=1)
+                                       ->  Hash (actual time=9.800..9.802 rows=37236 loops=1)
+                                             Buckets: 65536  Batches: 1  Memory Usage: 2258kB
+                                             ->  Seq Scan on orders o (actual time=0.283..5.789 rows=37236 loops=1)
+                                                   Filter: ((status <> ALL ('{cancelled,returned}'::order_status[])) AND (order_date >= '2025-01-01'::date))
+                                                   Rows Removed by Filter: 21426
+                                 ->  Hash (actual time=0.758..0.759 rows=5000 loops=1)
+                                       Buckets: 8192  Batches: 1  Memory Usage: 240kB
+                                       ->  Seq Scan on customers c (actual time=0.003..0.392 rows=5000 loops=1)
+                           ->  Hash (actual time=0.063..0.064 rows=325 loops=1)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 21kB
+                                 ->  Seq Scan on products p (actual time=0.004..0.036 rows=325 loops=1)
+                     ->  Hash (actual time=0.013..0.014 rows=21 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                           ->  Seq Scan on categories sub (actual time=0.004..0.006 rows=21 loops=1)
+               ->  Hash (actual time=0.021..0.022 rows=21 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                     ->  Seq Scan on categories parent (actual time=0.013..0.016 rows=21 loops=1)
+ Planning Time: 0.861 ms
+ Execution Time: 129.645 ms
+(35 rows)
+
+                                    QUERY PLAN                                    
+----------------------------------------------------------------------------------
+ Seq Scan on mv_monthly_category_sales (actual time=0.011..0.020 rows=72 loops=1)
+   Filter: (month >= '2025-01-01'::date)
+   Rows Removed by Filter: 72
+ Planning Time: 0.160 ms
+ Execution Time: 0.035 ms
+(5 rows)
+

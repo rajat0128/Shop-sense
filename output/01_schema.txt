@@ -1,0 +1,1 @@
+psql:01_schema.sql:16: NOTICE:  schema "shopsense" does not exist, skipping
